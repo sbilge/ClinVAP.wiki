@@ -33,5 +33,62 @@ Patient metadata in *JSON* format is also parsed here, and merged with the outpu
 
 **Rendering report via docxtemplater tool.** The JSON output of the R script is rendered into a word template.
 
+## Implementation
+### Running Pipeline with Docker
+System requirements: Docker Engine release 1.13.0+, Compose release 1.10.0+
+All the images are publicly available on [Docker Hub](https://hub.docker.com/u/personalizedoncology/dashboard/)
+
+To run the pipeline:
+
+`git clone https://github.com/PersonalizedOncology/ClinicalReportingPipeline.git`
+`cd ReportingApplication/`  
+`docker-compose run --service-ports ClinicalReportR -t /inout -p jwp`  
+
+*-t*: input file location (folder).  
+*-p*: output format to save the results. 
+ *j* to save report in JSON format
+ *w* to save report in DOCX format
+ *p* to save report in PDF format
+
+
+Resulting files should be in the host volume, *./ReportingApplication/inout* under the *ClinicalReportingPipeline* directory. Please note that volumes are handled by docker compose file.
+
+These three images are bind together by docker compose:
+	Data deployment image: Transfer the files that are necessary to run Ensembl VEP offline
+	Database image: Starts the MongoDB database and Rest API service to conduct driver gene and mechanistic drug target annotation
+	Reporting image: Processes the input VCF file and outputs the report. Depends on the Data deployment image and the database image. 
+
+### Running Pipeline with Singularity
+
+On HPC research clusters, the usage of Docker containers is usually not permitted due to security considerations. For this reason, Clinical Reporting Pipeline
+is also offered as Singularity images.
+
+System requirements: Singularity 
+All the images are publicly available on Singularity Hub, \url{https://www.singularity-hub.org/collections/1457} 
+
+To run the pipeline:
+	
+	Pull reporting image from Singularity Hub.  
+				`singularity pull -n reporting_app.img shub://sbilge/ClinicalReportingPipeline:report`
+        Pull dependency files image from Singularity Hub. 
+				`singularity pull -n file_deploy.img shub://sbilge/ClinicalReportingPipeline:filedeploy`
+        Run dependency files image first to transfer those file on your local folder. 
+				`singularity run -B /LOCAL/PATH/TO/FILES:/mnt file_deploy.img`
+          Run the reporting image to generate the clinical reports. 
+				`singularity run -B /LOCAL/PATH/TO/FILES:/data -B /PATH/TO/INPUT/DATA:/inout reporting_app.img -t /inout -p jwp`
+
+
+\section{Software Availability}
+
+The source code for this software is open source and available on \url{https://github.com/PersonalizedOncology/ClinicalReportingPipeline}. %TODO Link
+If you would like to contribute, you may 
+\begin{itemize}
+	\item open an issue on GitHub,
+	\item fork the repository, make changes and submit a pull request for us to review the changes and merge your contribution. 
+\end{itemize}
+Please contact us on \href{sueruen@informatik.uni-tuebingen.de}{sueruen@informatik.uni-tuebingen.de} for further information/help. 
+
+\printbibliography
+\end{document}
 
 

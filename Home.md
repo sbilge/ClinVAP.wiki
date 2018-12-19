@@ -84,7 +84,7 @@ If you would like to contribute, you may
  open an issue on GitHub,
  fork the repository, make changes and submit a pull request for us to review the changes and merge your contribution. 
 
-Please contact us on [sueruen@informatik.uni-tuebingen.de](sueruen@informatik.uni-tuebingen.de) for further information/help. 
+Please contact us on sueruen@informatik.uni-tuebingen.de for further information/help. 
 
 
 

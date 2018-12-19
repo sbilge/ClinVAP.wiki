@@ -1,4 +1,3 @@
-Welcome to the ClinicalReportingPipeline wiki!
 ## Introduction
 The clinical reporting pipeline extracts information from simple somatic mutations (SNVs) of a patient given in VCF files and creates structured clinical reports by annotating, prioritizing and filtering the genomic variants. The report is designed to provide decision making assistance for Molecular Tumor Boards (MTB) by equipping them with the molecular mechanisms initiating carcinogenesis and actionable genes.
 
@@ -80,9 +79,10 @@ To run the pipeline:
 ### Software Availability
 
 The source code for this software is open source and available on [https://github.com/PersonalizedOncology/ClinicalReportingPipeline](https://github.com/PersonalizedOncology/ClinicalReportingPipeline)
-If you would like to contribute, you may 
- open an issue on GitHub,
- fork the repository, make changes and submit a pull request for us to review the changes and merge your contribution. 
+
+If you would like to contribute, you may   
+1. open an issue on GitHub,
+2. fork the repository, make changes and submit a pull request for us to review the changes and merge your contribution. 
 
 Please contact us on sueruen@informatik.uni-tuebingen.de for further information/help. 
 

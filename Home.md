@@ -78,17 +78,14 @@ To run the pipeline:
 				`singularity run -B /LOCAL/PATH/TO/FILES:/data -B /PATH/TO/INPUT/DATA:/inout reporting_app.img -t /inout -p jwp`
 
 
-\section{Software Availability}
+### Software Availability
 
-The source code for this software is open source and available on \url{https://github.com/PersonalizedOncology/ClinicalReportingPipeline}. %TODO Link
+The source code for this software is open source and available on [https://github.com/PersonalizedOncology/ClinicalReportingPipeline](https://github.com/PersonalizedOncology/ClinicalReportingPipeline)
 If you would like to contribute, you may 
-\begin{itemize}
-	\item open an issue on GitHub,
-	\item fork the repository, make changes and submit a pull request for us to review the changes and merge your contribution. 
-\end{itemize}
+ open an issue on GitHub,
+ fork the repository, make changes and submit a pull request for us to review the changes and merge your contribution. 
+
 Please contact us on \href{sueruen@informatik.uni-tuebingen.de}{sueruen@informatik.uni-tuebingen.de} for further information/help. 
 
-\printbibliography
-\end{document}
 
 

@@ -64,19 +64,18 @@ On HPC research clusters, the usage of Docker containers is usually not permitte
 is also offered as Singularity images.
 
 System requirements: Singularity 
-All the images are publicly available on Singularity Hub, \url{https://www.singularity-hub.org/collections/1457} 
+All the images are publicly available on Singularity Hub, https://www.singularity-hub.org/collections/1457
 
 To run the pipeline:
 	
-	Pull reporting image from Singularity Hub.  
-				`singularity pull -n reporting_app.img shub://sbilge/ClinicalReportingPipeline:report`
-        Pull dependency files image from Singularity Hub. 
-				`singularity pull -n file_deploy.img shub://sbilge/ClinicalReportingPipeline:filedeploy`
-        Run dependency files image first to transfer those file on your local folder. 
-				`singularity run -B /LOCAL/PATH/TO/FILES:/mnt file_deploy.img`
-          Run the reporting image to generate the clinical reports. 
-				`singularity run -B /LOCAL/PATH/TO/FILES:/data -B /PATH/TO/INPUT/DATA:/inout reporting_app.img -t /inout -p jwp`
-
+1. Pull reporting image from Singularity Hub.  
+`singularity pull -n reporting_app.img shub://sbilge/ClinicalReportingPipeline:report`
+2. Pull dependency files image from Singularity Hub.   
+`singularity pull -n file_deploy.img shub://sbilge/ClinicalReportingPipeline:filedeploy`
+3. Run dependency files image first to transfer those file on your local folder. 
+`singularity run -B /LOCAL/PATH/TO/FILES:/mnt file_deploy.img`
+4. Run the reporting image to generate the clinical reports. 
+`singularity run -B /LOCAL/PATH/TO/FILES:/data -B /PATH/TO/INPUT/DATA:/inout reporting_app.img -t /inout -p jwp`
 
 ### Software Availability
 
@@ -85,7 +84,7 @@ If you would like to contribute, you may
  open an issue on GitHub,
  fork the repository, make changes and submit a pull request for us to review the changes and merge your contribution. 
 
-Please contact us on \href{sueruen@informatik.uni-tuebingen.de}{sueruen@informatik.uni-tuebingen.de} for further information/help. 
+Please contact us on [sueruen@informatik.uni-tuebingen.de](sueruen@informatik.uni-tuebingen.de) for further information/help. 
 
 
 
